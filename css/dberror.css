@@ -1,0 +1,44 @@
+/* 数据库锁错误页（独立、无外部依赖） */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #f6f7f7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    color: #1d2327;
+}
+.card {
+    background: #fff;
+    border: 1px solid #dcdcde;
+    border-radius: 8px;
+    padding: 32px 36px;
+    max-width: 460px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.04);
+    text-align: center;
+}
+.icon { font-size: 42px; margin-bottom: 10px; color: #d63638; }
+h1 { font-size: 18px; margin: 6px 0 14px; font-weight: 600; }
+p { font-size: 14px; color: #646970; line-height: 1.7; margin: 6px 0; }
+code {
+    background: #f0f0f1;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 12.5px;
+    color: #3858e9;
+    word-break: break-all;
+    display: inline-block;
+    margin-top: 4px;
+}
+.hint {
+    background: #fff7e6;
+    border: 1px solid #ffe1a8;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-top: 18px;
+    text-align: left;
+}
+.hint p { color: #874d00; margin: 4px 0; font-size: 13px; }
+.removed { color: #2271b1; font-weight: 600; }

@@ -1,0 +1,196 @@
+﻿/* ============================================================
+   admin/css/backups-logs.css — 备份管理 / 日志管理 共用
+   ============================================================ */
+
+/* ---------- 备份管理 ---------- */
+.backups-actions {
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+.backups-create-form {
+    display: inline-block;
+}
+.backups-latest-hint {
+    margin: 0;
+    font-size: 12.5px;
+    color: #646970;
+}
+.backups-table-scroll {
+    overflow-x: auto;
+}
+.backups-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.backups-table th,
+.backups-table td {
+    padding: 10px 12px;
+    text-align: left;
+    border-top: 1px solid #f0f0f1;
+    font-size: 13px;
+}
+.backups-table thead th {
+    background: #f6f7f7;
+    font-weight: 600;
+    color: #1d2327;
+    border-top: none;
+    font-size: 12.5px;
+}
+.backups-filename {
+    font-family: Consolas, Monaco, monospace;
+    font-size: 12.5px;
+    color: #2c3338;
+}
+.backups-col-filename { width: auto; }
+.backups-col-time     { width: 170px; }
+.backups-col-size     { width: 100px; }
+.backups-col-action   { width: 100px; text-align: center; }
+.backups-btn-sm {
+    height: 28px;
+    font-size: 12px;
+    padding: 0 12px;
+}
+.backups-download-form {
+    display: inline-block;
+}
+.backups-empty {
+    padding: 24px 20px;
+    text-align: center;
+    color: #646970;
+    font-size: 13px;
+}
+.backups-footnote {
+    margin: 16px 4px 0;
+    font-size: 12px;
+    color: #646970;
+    line-height: 1.5;
+}
+.backups-footnote code {
+    padding: 1px 4px;
+    border-radius: 3px;
+    background: #f0f0f1;
+    color: #2c3338;
+    font-family: Consolas, Monaco, monospace;
+}
+
+/* ---------- 日志管理 ---------- */
+.logs-section .wp-card-head p {
+    /* 保持与其他 section-head 一致 */
+}
+.logs-filter-row {
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #f0f0f1;
+}
+.logs-tabs {
+    display: inline-flex;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+}
+.logs-date-form {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.logs-date-form input[type="date"] {
+    padding: 6px 10px;
+    border: 1px solid #8c8f94;
+    border-radius: 3px;
+    font-size: 13px;
+    color: #2c3338;
+    background: #fff;
+    font-family: inherit;
+}
+.logs-date-form input[type="date"]:focus {
+    border-color: #3858e9;
+    box-shadow: 0 0 0 1px #3858e9;
+    outline: none;
+}
+.logs-table-scroll {
+    overflow-x: auto;
+}
+.logs-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.logs-table th,
+.logs-table td {
+    padding: 10px 12px;
+    text-align: left;
+    border-top: 1px solid #f0f0f1;
+    font-size: 13px;
+    vertical-align: top;
+}
+.logs-table thead th {
+    background: #f6f7f7;
+    font-weight: 600;
+    color: #1d2327;
+    border-top: none;
+    font-size: 12.5px;
+}
+.logs-col-time { width: 160px; }
+.logs-col-ip   { width: 130px; }
+.logs-col-user { width: 140px; }
+.logs-col-event { width: 140px; }
+.logs-context {
+    margin: 0;
+    white-space: pre-wrap;
+    word-break: break-all;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 12px;
+    line-height: 1.5;
+    background: #fafafa;
+    border: 1px solid #f0f0f1;
+    border-radius: 3px;
+    padding: 6px 8px;
+    max-height: 180px;
+    overflow-y: auto;
+}
+.logs-empty {
+    padding: 24px 20px;
+    text-align: center;
+    color: #646970;
+    font-size: 13px;
+}
+.logs-pagination {
+    padding: 16px 20px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    border-top: 1px solid #f0f0f1;
+}
+.logs-pager-info {
+    font-size: 12.5px;
+    color: #646970;
+}
+.logs-pager-links {
+    display: inline-flex;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+.logs-pager-links .button.disabled {
+    opacity: 0.5;
+    pointer-events: none;
+    cursor: default;
+}
+
+@media (max-width: 768px) {
+    .backups-actions,
+    .logs-filter-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .backups-table,
+    .logs-table {
+        min-width: 720px;
+    }
+}

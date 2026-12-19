@@ -1,0 +1,29 @@
+/* ============================================================
+   admin/settings.css — 设置页专属样式
+   共用 WP 区块/表单/按钮见 section.css
+   ============================================================ */
+
+/* 统计代码大文本框 */
+.form-table textarea,
+.form-table .large-text {
+    width: 100%;
+    max-width: 560px;
+    min-height: 120px;
+    padding: 8px 12px;
+    border: 1px solid #8c8f94;
+    border-radius: 3px;
+    font-size: 13px;
+    font-family: Consolas, Monaco, "Courier New", monospace;
+    line-height: 1.5;
+    color: #2c3338;
+    background: #fff;
+    box-sizing: border-box;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    resize: vertical;
+}
+.form-table textarea:focus,
+.form-table .large-text:focus {
+    border-color: #3858e9;
+    box-shadow: 0 0 0 1px #3858e9;
+    outline: none;
+}

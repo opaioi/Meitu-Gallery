@@ -1,0 +1,125 @@
+# ============================================
+# 美图库 Nginx 配置
+#
+# 两种部署方式，二选一，不同方式粘到不同位置。
+# ============================================
+
+
+# ╔══════════════════════════════════════════════════════╗
+# ║ 方式 A：phpStudy / Windows（最省事，推荐新手）        ║
+# ╚══════════════════════════════════════════════════════╝
+#
+# 操作：
+#   1. 打开 phpStudy → Nginx → vhost → 找到你的域名对应的 .conf
+#      （一般在 Extensions\Nginx1.x\conf\vhosts\ 目录下）
+#   2. 在 server { } 内，找到 location / { ... } 那一段
+#   3. 在 location / 的大括号里面，加一行 include（路径改成你项目的实际路径）：
+#
+#         location / {
+#             index index.php index.html;
+#             include D:/phpstudy_pro/WWW/50tu/nginx.htaccess;
+#         }
+#
+#   4. 保存，phpStudy 面板点 Nginx → 重载
+#
+
+
+# ╔══════════════════════════════════════════════════════╗
+# ║ 方式 B：宝塔面板 / Linux                              ║
+# ║ 分两步，不同内容粘到不同地方。                         ║
+# ╚══════════════════════════════════════════════════════╝
+#
+# 步骤 1（必做）— 粘到宝塔「伪静态」/「URL重写」菜单：
+#   网站 → 点你的站点 → 设置 → 伪静态//URL重写 → 把下面【宝塔·伪静态粘贴区】整段复制粘贴 → 保存
+#
+# 步骤 2（必做）— 粘到宝塔「配置文件」菜单：
+#   网站 → 点你的站点 → 设置 → 配置文件 → 在 server { } 大括号内、location ~ \.php$ 之前
+#   把下面【宝塔·配置文件粘贴区】整段复制粘贴 → 保存
+#
+#   宝塔主配置里原有的 location ~ \.php$（PHP 解析那段）**不要动、不要删**。
+
+
+# ═══════════════════════════════════════════════════════
+# 【宝塔·伪静态粘贴区】（粘到宝塔「伪静态」/「URL重写」菜单里）
+# ═══════════════════════════════════════════════════════
+
+# 旧 URL 301：只对用户**直接输入**的动态 URL 生效（用 $request_uri 匹配原始请求）
+# —— 不用 $uri，因为 rewrite ... last 会改掉 $uri，导致内部 rewrite 也被误判成 301 → 死循环
+if ($request_uri ~ "^/index\.php(\?|$)") { rewrite ^/index\.php$ / permanent; }
+if ($request_uri ~ "^/list\.php(\?|$)")  { rewrite ^/list\.php /list permanent; }
+if ($request_uri ~ "^/detail\.php\?post=([0-9]+)") { rewrite ^ /detail/$1? permanent; }
+if ($request_uri ~ "^/detail\.php\?ID=([0-9]+)")   { rewrite ^ /detail/$1? permanent; }
+if ($request_uri ~ "^/detail\.php\?id=([0-9]+)")   { rewrite ^ /detail/$1? permanent; }
+if ($request_uri ~ "^/list\.php\?page=1(\?|$)")    { rewrite ^ /list? permanent; }
+if ($request_uri ~ "^/list\.php\?page=([0-9]+)")   { rewrite ^ /list/page/$1? permanent; }
+
+# 干净 URL → PHP 入口（last：内部 rewrite，不会触发上面的 301 规则）
+rewrite ^/detail/([0-9]+)/?$      /detail.php?route_id=$1   last;
+rewrite ^/list/page/([0-9]+)/?$   /list.php?route_page=$1   last;
+rewrite ^/list/?$                 /list.php                  last;
+rewrite ^/sitemap\.xml$           /sitemap.php               last;
+rewrite ^/robots\.txt$            /robots.php                last;
+rewrite ^/stats\.js$              /stats.php                 last;
+
+# 敏感目录：让浏览器访问时返回 404
+# install/ 的守卫交给 PHP 层（install.lock 存在时 install/index.php 自己返回 404）
+# —— 不要在这里写 location ^~ /install/，会把 install.css 等静态文件也拦掉
+location ^~ /data/         { return 404; }
+location ^~ /func/         { return 404; }
+location ^~ /inc/          { return 404; }
+location = /install.lock   { return 404; }
+location = /nginx.htaccess { return 404; }
+
+# uploads/ 禁止执行 PHP 等脚本
+location ~* ^/uploads/.*\.(php|php3|php4|php5|php7|phtml|phar|cgi|pl|py|asp|aspx|jsp)$ { return 404; }
+location = /uploads/tmp/   { return 404; }
+location = /uploads/tmp    { return 404; }
+
+# 隐藏以点开头的文件（.git、.htaccess 等）和敏感后缀
+location ~ /\.(?!well-known)                               { return 404; }
+location ~* \.(db|sqlite|sqlite3|sql|log|bak|ini|lock|md)$ { return 404; }
+
+# 静态资源浏览器缓存
+location ~* \.(css|js)$                                   { expires 7d;  try_files $uri =404; }
+location ~* \.(jpg|jpeg|png|gif|ico|svg|webp|avif)$       { expires 30d; try_files $uri =404; }
+location ~* \.(ttf|otf|woff|woff2)$                       { expires 30d; try_files $uri =404; }
+
+# ═══════════════════════════════════════════════════════
+# 【宝塔·伪静态粘贴区 — 结束】
+# ═══════════════════════════════════════════════════════
+
+
+# ═══════════════════════════════════════════════════════
+# 【宝塔·配置文件粘贴区】（粘到宝塔「配置文件」菜单里，server 块内）
+# ═══════════════════════════════════════════════════════
+
+# 自定义 404 页面（静态文件不存在、未知路径时跳 /404.php）
+error_page 404 /404.php;
+
+# 安全响应头（浏览器端防攻击，宝塔默认没开，建议加上）
+add_header X-Content-Type-Options "nosniff"                          always;
+add_header X-Frame-Options        "SAMEORIGIN"                       always;
+add_header Referrer-Policy        "strict-origin-when-cross-origin"   always;
+add_header Permissions-Policy     "geolocation=(), microphone=(), camera=()" always;
+
+# ═══════════════════════════════════════════════════════
+# 【宝塔·配置文件粘贴区 — 结束】
+# ═══════════════════════════════════════════════════════
+
+
+# ╔══════════════════════════════════════════════════════╗
+# ║ 常见报错排查                                          ║
+# ╚══════════════════════════════════════════════════════╝
+#
+# nginx -t 报错 "duplicate location" / "duplicate directive"
+#   → 宝塔主配置里已经有同名 location 或 add_header，删掉粘贴区里重复的那份
+#
+# 网站报 "重定向次数过多" / 循环跳转
+#   → 已用 $request_uri 替代 $uri 写 301 规则，解决循环
+#
+# 修改后网站 502 Bad Gateway
+#   → PHP 版本低于 7.3 或没开 pdo_sqlite / sqlite3 扩展
+#
+# 子目录部署（比如 http://你的域名/子目录/）
+#   → 把伪静态粘贴区里 rewrite 的路径前缀多一个 /子目录，如：
+#     rewrite ^/子目录/detail/([0-9]+)/?$ /子目录/detail.php?route_id=$1 last;
