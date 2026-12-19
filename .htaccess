@@ -1,0 +1,112 @@
+# =====================================================
+# 美图库 Apache 配置（.htaccess）
+# 适用：Apache + mod_rewrite / mod_headers / mod_expires
+# phpStudy 若使用 Nginx，本文件不会生效，请打开 nginx.htaccess
+# =====================================================
+
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # ---- 去掉用户手动加的 index.php、list.php —— 301 到干净地址 ----
+    RewriteCond %{REQUEST_URI} ^/index\.php$ [NC]
+    RewriteRule ^index\.php$ / [R=301,L]
+    RewriteRule ^list\.php$ list [R=301,L]
+
+    # ---- 伪静态：/detail/2、/list、/list/page/2 ----
+    RewriteRule ^detail/([0-9]+)/?$ detail.php?route_id=$1 [L,QSA]
+    RewriteRule ^list/page/([0-9]+)/?$ list.php?route_page=$1 [L,QSA]
+    RewriteRule ^list/?$ list.php [L,QSA]
+
+    # ---- 旧 URL 301：只在带合法正整数参数时跳转，避免循环 ----
+    RewriteCond %{QUERY_STRING} ^(?:post|id)=([1-9][0-9]*)(?:&.*)?$ [NC]
+    RewriteRule ^detail\.php$ detail/%1? [R=301,L]
+    RewriteCond %{QUERY_STRING} ^page=1(?:&.*)?$ [NC]
+    RewriteRule ^list\.php$ list? [R=301,L]
+    RewriteCond %{QUERY_STRING} ^page=([1-9][0-9]*)(?:&.*)?$ [NC]
+    RewriteRule ^list\.php$ list/page/%1? [R=301,L]
+
+    # ---- sitemap / robots 动态输出 ----
+    RewriteRule ^sitemap\.xml$ sitemap.php [L]
+    RewriteRule ^robots\.txt$ robots.php [L]
+    RewriteRule ^stats\.js$ stats.php [L]
+
+    # ---- 禁止访问敏感目录与文件（404，避免暴露存在性）----
+    RewriteRule ^data/ - [R=404,L]
+    RewriteRule ^func/ - [R=404,L]
+    RewriteRule ^inc/ - [R=404,L]
+    # install/ 目录交给 PHP 层守卫：install.lock 存在时 install/index.php 返回 404
+    # 不要在这里写 RewriteRule ^install/ - [R=404,L] — 会拦掉 install.css 等静态文件
+    RewriteRule ^install\.lock$ - [R=404,L]
+
+    # 调试/临时文件
+    RewriteRule ^_debug_out\.html$ - [R=404,L]
+    RewriteRule ^upload_response\.json$ - [R=404,L]
+    RewriteRule ^nginx\.htaccess$ - [R=404,L]
+
+    # uploads 只允许静态资源，禁止脚本执行
+    RewriteCond %{REQUEST_URI} ^/uploads/ [NC]
+    RewriteRule \.(php[0-9]?|phtml|phar|cgi|pl|py|asp|aspx|jsp)$ - [R=404,L,NC]
+    # uploads/tmp 只禁止目录浏览，允许单张图片直接访问
+    RewriteRule ^uploads/tmp/?$ - [R=404,L]
+</IfModule>
+
+# ---- 统一 404 页 ----
+ErrorDocument 404 /404.php
+<FilesMatch "^\.">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# 禁止数据库、SQL、日志、备份等扩展名直接下载
+<FilesMatch "\.(db|sqlite|sqlite3|sql|log|bak|ini|lock|md)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# uploads/tmp 已在上方通过 mod_rewrite 禁止访问（不要在 .htaccess 使用 <Directory>）
+
+# ========== 安全响应头 ==========
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+    # 全站启用 HTTPS 后再取消下一行注释：
+    # Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>
+
+# ========== Gzip ==========
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml
+    AddOutputFilterByType DEFLATE text/javascript application/javascript application/json
+    AddOutputFilterByType DEFLATE application/xml application/xml+rss image/svg+xml
+</IfModule>
+
+# ========== 静态资源缓存 ==========
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 7 days"
+    ExpiresByType text/javascript "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
+    ExpiresByType image/jpeg "access plus 30 days"
+    ExpiresByType image/png "access plus 30 days"
+    ExpiresByType image/gif "access plus 30 days"
+    ExpiresByType image/webp "access plus 30 days"
+    ExpiresByType image/svg+xml "access plus 7 days"
+    ExpiresByType image/x-icon "access plus 30 days"
+    ExpiresByType font/ttf "access plus 30 days"
+    ExpiresByType font/otf "access plus 30 days"
+    ExpiresByType font/woff2 "access plus 30 days"
+</IfModule>

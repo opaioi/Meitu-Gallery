@@ -1,0 +1,123 @@
+/*
+ * ========== 响应式断点 ==========
+ *
+ * 断点策略：
+ *   1200px — 4 列变 3 列
+ *   768px  — 平板，瀑布流 2 列，卡片网格 2 列，header 竖排
+ *   480px  — 手机，全部 1 列
+ */
+
+/* ---------- 1200px ---------- */
+@media (max-width: 1200px) {
+    /* 首页瀑布流 */
+    .waterfall-container { column-count: 3; }
+
+    /* 详情页瀑布流 */
+    .detail-waterfall { column-count: 3; }
+
+    /* 列表页卡片网格 */
+    .album-grid { grid-template-columns: repeat(3, 1fr); }
+
+    /* header 稍微收窄 */
+    .site-header { padding: 14px 20px; }
+}
+
+/* ---------- 768px 平板 ---------- */
+@media (max-width: 768px) {
+
+    /* 首页：开启布局切换按钮，瀑布流变 2 列 */
+    .layout-toggle-bar { display: flex; }
+    .waterfall-container { column-count: 2; column-gap: 8px; padding: 10px; }
+    .waterfall-container.single-col { column-count: 1; max-width: 500px; }
+
+    /* 详情页瀑布流变 2 列 */
+    .detail-waterfall { column-count: 2; column-gap: 10px; padding: 0 10px 30px; }
+    .detail-waterfall .waterfall-item { margin-bottom: 10px; }
+
+    /* 列表页卡片网格变 2 列 */
+    .album-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 16px 0 32px; }
+
+    /* header：竖排 */
+    .site-header {
+        padding: 12px 16px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+    .site-header .logo { font-size: 20px; text-align: center; margin-bottom: 4px; }
+    .site-header .nav-center { position: static; transform: none; font-size: 13px; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .site-header .nav-center a { padding: 4px 8px; }
+    .site-header .nav-right { font-size: 13px; gap: 12px; justify-content: center; }
+    .site-header .nav-right a { padding: 4px 8px; }
+    .notice-bar { font-size: 12px; }
+
+    /* 详情页顶部标题 */
+    .detail-header { padding: 20px 12px 10px; }
+    .detail-header h1 { font-size: 20px; }
+
+    /* 详情页导航 */
+    .detail-nav { padding: 16px 12px 30px; gap: 10px; }
+    .detail-nav a, .detail-nav .placeholder { padding: 12px 14px; }
+    .detail-nav .nav-title { font-size: 13px; }
+
+    /* 灯箱 */
+    .lightbox-card { max-width: 96vw; max-height: 94vh; }
+    .lightbox-body { padding: 6px 6px 0 6px; }
+    .lightbox-hover-arrow { width: 50px; }
+    .lightbox-hover-arrow .arrow-btn { width: 36px; height: 36px; }
+    .lightbox-toolbar button { width: 30px; height: 30px; }
+    .lightbox-toolbar { gap: 6px; padding: 6px 10px; }
+    .lightbox-page-info { font-size: 12px; }
+    .lightbox-footer { padding: 8px 4px; }
+    .lightbox-image-area img { max-height: calc(94vh - 110px); }
+
+    /* 空状态提示 */
+    .no-images-notice { min-height: 50vh; padding: 48px 24px; margin: 30px auto; border-radius: 12px; }
+    .no-images-notice .notice-title { font-size: 26px; }
+    .no-images-notice .notice-description { font-size: 15px; padding: 0 16px; }
+
+    /* 返回顶部 */
+    .back-to-top { width: 40px; height: 40px; bottom: 24px; right: 16px; }
+
+    /* 顶部广告横幅 */
+    .ad-banner img, .ad-link img { max-height: 75px; }
+}
+
+/* ---------- 480px 手机 ---------- */
+@media (max-width: 480px) {
+
+    /* 首页瀑布流 */
+    .waterfall-container { column-gap: 6px; padding: 8px; }
+    .waterfall-container.single-col { max-width: 100%; }
+
+    /* 详情页瀑布流变单列 */
+    .detail-waterfall { column-count: 1; padding: 0 8px 24px; }
+
+    /* 列表页卡片网格变单列 */
+    .album-grid { grid-template-columns: 1fr; gap: 12px; padding: 12px 0 24px; }
+
+    /* header */
+    .site-header { padding: 10px 12px; gap: 8px; }
+    .site-header .logo { font-size: 18px; letter-spacing: 1px; }
+    .site-header .nav-center { font-size: 12px; gap: 8px; }
+    .site-header .nav-right { font-size: 12px; gap: 10px; }
+    .social-link { padding: 6px !important; }
+    .notice-bar { font-size: 11px; }
+
+    /* 详情页导航 */
+    .detail-nav .label { font-size: 11px; }
+    .detail-nav .nav-title { font-size: 12px; }
+    .detail-nav .nav-arrow { font-size: 16px; width: 16px; }
+
+    /* 空状态 */
+    .no-images-notice { min-height: 45vh; padding: 36px 16px; margin: 20px 8px; border-radius: 8px; }
+    .no-images-notice .notice-title { font-size: 22px; margin-bottom: 12px; }
+    .no-images-notice .notice-description { font-size: 14px; line-height: 1.6; margin-bottom: 28px; padding: 0 12px; }
+
+    /* 分页 */
+    .pagination { gap: 4px; }
+    .pagination a, .pagination span { min-width: 32px; height: 32px; padding: 0 8px; font-size: 12px; }
+
+    /* 顶部广告横幅 */
+    .ad-banner img, .ad-link img { max-height: 50px; }
+}

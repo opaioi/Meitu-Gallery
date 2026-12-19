@@ -1,0 +1,366 @@
+﻿/* ============================================================
+   admin/section.css — 共用 WP 风格区块类
+   被 ad.php / users.php / 未来其他页面引用
+   ============================================================ */
+
+/* ---------- 区块卡片 ---------- */
+.wp-card {
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+}
+
+/* 空状态提示（居中留白） */
+.empty-state {
+    padding: 24px 0;
+    text-align: center;
+}
+
+/* ---------- 功能扩展：API 设置 ---------- */
+.ext-api-section + .wp-card {
+    margin-top: 24px;
+}
+
+.ext-api-form .form-table th {
+    width: 120px;
+}
+
+.ext-api-form .description code {
+    padding: 1px 4px;
+    border-radius: 3px;
+    background: #f0f0f1;
+    color: #2c3338;
+}
+
+.ext-api-form .submit-row {
+    border-top: none;
+    padding-top: 0;
+}
+
+/* ---------- 功能扩展卡片 ---------- */
+.ext-grid-wrap { padding: 0; }
+.ext-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+@media (max-width: 1200px) { .ext-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 768px)  { .ext-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px)  { .ext-grid { grid-template-columns: 1fr; } }
+
+.ext-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 16px 14px;
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+    background: #fff;
+}
+
+.ext-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    background: #f0f3ff;
+    color: #3858e9;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.ext-body h3 {
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1d2327;
+    line-height: 1.4;
+}
+
+.ext-body p {
+    margin: 0;
+    color: #646970;
+    font-size: 12.5px;
+    line-height: 1.55;
+}
+
+/* 开关型卡片的操作行 */
+.ext-card-form {
+    width: 100%;
+}
+.ext-card-switch-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.ext-card-switch-row .button {
+    margin-left: auto;
+}
+
+.ext-card-status {
+    font-size: 12px;
+    color: #8c8f94;
+    line-height: 1.4;
+}
+.ext-card-status.on {
+    color: #d63638;
+    font-weight: 600;
+}
+
+/* 水印卡片的"完整设置"按钮：右对齐，在开关行上面 */
+.ext-card-link {
+    align-self: flex-end;
+}
+
+.ext-card-more {
+    background: #fafafa;
+}
+
+.button.disabled {
+    color: #a7aaad;
+    background: #f0f0f1;
+    border-color: #dcdcde;
+    cursor: not-allowed;
+}
+.wp-card-head {
+    padding: 16px 20px;
+    border-bottom: 1px solid #c3c4c7;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: #f6f7f7;
+}
+.wp-card-head h2 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1d2327;
+    line-height: 1.4;
+}
+.wp-card-head p {
+    margin: 0;
+    font-size: 12px;
+    color: #646970;
+    line-height: 1.4;
+    flex: 1;
+}
+.wp-card-count {
+    font-size: 12px;
+    color: #646970;
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    padding: 2px 10px;
+    border-radius: 12px;
+    line-height: 1;
+}
+/* 区块间距 */
+.wp-card + .wp-card {
+    margin-top: 24px;
+}
+
+/* ---------- WP 风格表单（左 label） ---------- */
+.wp-form {
+    padding: 0 20px;
+}
+.form-table {
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+}
+.form-table th {
+    width: 160px;
+    padding: 20px 20px 20px 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1d2327;
+    text-align: left;
+    vertical-align: top;
+}
+.form-table td {
+    padding: 15px 10px 15px 0;
+    vertical-align: top;
+}
+.form-table tr th,
+.form-table tr td {
+    border-top: 1px solid #f0f0f1;
+}
+.form-table tr:first-child th,
+.form-table tr:first-child td {
+    border-top: none;
+}
+
+/* WP 风格输入框 */
+.form-table .regular-text,
+.form-table input[type="text"],
+.form-table input[type="password"],
+.form-table input[type="email"],
+.form-table input[type="url"] {
+    width: 100%;
+    max-width: 560px;
+    padding: 8px 12px;
+    border: 1px solid #8c8f94;
+    border-radius: 3px;
+    font-size: 14px;
+    line-height: 1.4;
+    color: #2c3338;
+    background: #fff;
+    box-sizing: border-box;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+.form-table .regular-text:focus,
+.form-table input[type="text"]:focus,
+.form-table input[type="password"]:focus,
+.form-table input[type="email"]:focus,
+.form-table input[type="url"]:focus {
+    border-color: #3858e9;
+    box-shadow: 0 0 0 1px #3858e9;
+    outline: none;
+}
+.form-table .small-text {
+    width: 100px;
+    font-size: 14px;
+    padding: 8px 12px;
+}
+
+.description {
+    margin: 4px 0 0 0;
+    font-size: 12px;
+    color: #646970;
+    line-height: 1.4;
+}
+
+/* 上传区域限制提示 */
+.upload-hint {
+    margin: 8px 0 0;
+    font-size: 12.5px;
+    color: #86909c;
+}
+
+/* 提交按钮行 */
+.submit-row {
+    padding: 16px 0 20px 0;
+    margin: 0;
+    display: flex;
+    gap: 8px;
+    border-top: 1px solid #f0f0f1;
+}
+
+/* ---------- WP 按钮 ---------- */
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 14px;
+    line-height: 1;
+    height: 36px;
+    margin: 0;
+    padding: 0 18px;
+    cursor: pointer;
+    border-width: 1px;
+    border-style: solid;
+    border-radius: 4px;
+    white-space: nowrap;
+    box-sizing: border-box;
+    vertical-align: middle;
+    font-weight: 500;
+    font-family: inherit;
+    transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+.button-primary {
+    background: #3858e9;
+    border-color: #3858e9;
+    color: #fff;
+    box-shadow: 0 1px 2px #3858e926;
+}
+.button-primary:hover {
+    background: #2c44b8;
+    border-color: #2c44b8;
+    color: #fff;
+    box-shadow: 0 2px 6px #3858e940;
+}
+.button-primary:active {
+    box-shadow: inset 0 2px 4px #0000001a;
+}
+.button-secondary {
+    background: #f6f7f7;
+    border-color: #c3c4c7;
+    color: #2c3338;
+}
+.button-secondary:hover {
+    background: #f0f0f1;
+    border-color: #8c8f94;
+    color: #1d2327;
+}
+
+/* ---------- Toggle Switch ---------- */
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 40px;
+    height: 22px;
+    vertical-align: middle;
+}
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+.toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background: #c3c4c7;
+    border-radius: 22px;
+    transition: 0.2s;
+}
+.toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 2px;
+    bottom: 2px;
+    background: #fff;
+    border-radius: 50%;
+    transition: 0.2s;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+}
+.toggle-switch input:checked + .toggle-slider {
+    background: #3858e9;
+}
+.toggle-switch input:checked + .toggle-slider:before {
+    transform: translateX(18px);
+}
+.toggle-switch.toggle-sm { width: 34px; height: 19px; }
+.toggle-switch.toggle-sm .toggle-slider:before {
+    height: 15px; width: 15px; left: 2px; bottom: 2px;
+}
+.toggle-switch.toggle-sm input:checked + .toggle-slider:before {
+    transform: translateX(15px);
+}
+.toggle-label {
+    margin-left: 10px;
+    font-size: 13px;
+    color: #1d2327;
+    vertical-align: middle;
+}
+
+/* ---------- 共用响应式 ---------- */
+@media (max-width: 768px) {
+    .wp-card-head { flex-wrap: wrap; gap: 8px; }
+    .wp-card-head p { flex: 1 0 100%; order: 3; margin-top: 2px; }
+    .form-table th { width: auto; display: block; padding: 12px 0 4px 0; }
+    .form-table td { display: block; padding: 4px 0 12px 0; }
+    .form-table tr th,
+    .form-table tr td { border-top: none; }
+    .form-table .regular-text { max-width: 100%; }
+}
+@media (max-width: 480px) {
+    .wp-card-head h2 { font-size: 13px; }
+    .wp-card-count { font-size: 11px; padding: 1px 6px; }
+}

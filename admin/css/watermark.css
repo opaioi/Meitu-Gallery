@@ -1,0 +1,303 @@
+﻿/* ============================================================
+   admin/css/watermark.css — 图片水印设置页
+   共用区块/表单/按钮见 section.css
+   ============================================================ */
+
+/* ---------- 左设置 / 右预览 ---------- */
+.wm-layout {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+.wm-main {
+    min-width: 0;
+}
+
+.wm-side {
+    position: sticky;
+    top: 76px;
+    min-width: 0;
+    align-self: start;
+}
+
+.wm-preview-section {
+    margin-top: 0;
+}
+
+/* ---------- 预览区 ---------- */
+.wm-preview-head-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.wm-preview-head-actions .button {
+    height: 32px;
+    padding: 0 14px;
+}
+
+.wm-preview-status {
+    color: #646970;
+    font-size: 12px;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.wm-preview-status.is-error {
+    color: #d63638;
+}
+
+.wm-preview-body {
+    padding-top: 16px;
+    padding-bottom: 16px;
+}
+
+.wm-preview-frame {
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+    overflow: hidden;
+    background:
+        repeating-conic-gradient(#f0f0f1 0% 25%, #fff 0% 50%) 50% / 16px 16px;
+}
+
+#wmPreviewImg {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+}
+
+.wm-preview-loading {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, .72);
+    color: #3858e9;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.wm-preview-frame.is-loading .wm-preview-loading {
+    display: flex;
+}
+
+/* 行内多控件排列 */
+.wm-inline {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.wm-inline .description {
+    margin: 0;
+    flex-basis: 100%;
+}
+
+.wm-radio {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-right: 20px;
+    cursor: pointer;
+}
+
+.wm-radio input[type="radio"] {
+    accent-color: #3858e9;
+}
+
+/* 字体下拉：与 WordPress 后台 select 相同的表单尺寸和边框 */
+.wm-panel select,
+#wmFont {
+    display: inline-block;
+    width: 100%;
+    max-width: 360px;
+    height: 36px;
+    margin: 0;
+    padding: 0 10px;
+    border: 1px solid #8c8f94;
+    border-radius: 3px;
+    background-color: #fff;
+    color: #2c3338;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.4;
+    vertical-align: middle;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+.wm-panel select:hover,
+#wmFont:hover {
+    border-color: #646970;
+}
+
+.wm-panel select:focus,
+#wmFont:focus {
+    border-color: #3858e9;
+    box-shadow: 0 0 0 1px #3858e9;
+    outline: none;
+}
+
+/* 颜色选择器 */
+.wm-color {
+    width: 42px;
+    height: 32px;
+    padding: 2px;
+    border: 1px solid #8c8f94;
+    border-radius: 3px;
+    background: #fff;
+    cursor: pointer;
+}
+
+/* 九宫格位置选择 */
+.wm-position-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 46px);
+    grid-template-rows: repeat(3, 46px);
+    gap: 4px;
+    padding: 8px;
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+    background: #f6f7f7;
+    width: max-content;
+}
+
+.wm-pos-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #c3c4c7;
+    border-radius: 3px;
+    background: #fff;
+    cursor: pointer;
+}
+
+.wm-pos-cell input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.wm-pos-cell span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #c3c4c7;
+}
+
+.wm-pos-cell:hover {
+    border-color: #3858e9;
+}
+
+.wm-pos-cell.checked {
+    border-color: #3858e9;
+    background: #f0f3ff;
+}
+
+.wm-pos-cell input:checked + span {
+    background: #3858e9;
+}
+
+/* 透明度滑块 */
+.wm-range {
+    width: 220px;
+    max-width: 60%;
+    accent-color: #3858e9;
+    vertical-align: middle;
+}
+
+#wmOpacityValue {
+    display: inline-block;
+    min-width: 42px;
+    margin-left: 10px;
+    color: #50575e;
+    font-size: 13px;
+}
+
+/* 当前水印图预览 */
+.wm-current-image {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+    padding: 8px 12px;
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+    background:
+        repeating-conic-gradient(#f0f0f1 0% 25%, #fff 0% 50%) 50% / 16px 16px;
+    width: max-content;
+    max-width: 100%;
+}
+
+.wm-current-image img {
+    max-height: 56px;
+    max-width: 180px;
+    object-fit: contain;
+}
+
+.wm-current-image code {
+    background: rgba(255, 255, 255, 0.85);
+    padding: 2px 6px;
+    border-radius: 3px;
+}
+
+/* 类型面板：未选中的类型隐藏（由 JS 控制 .is-hidden） */
+.wm-panel.is-hidden {
+    display: none;
+}
+
+/* 中等屏幕：表单需要完整宽度，预览移到设置下方 */
+@media (max-width: 1200px) {
+    .wm-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .wm-side {
+        position: static;
+    }
+
+    .wm-preview-frame {
+        max-width: 720px;
+    }
+}
+
+@media (max-width: 782px) {
+    .wm-preview-section .wp-card-head {
+        flex-wrap: wrap;
+    }
+
+    .wm-preview-head-actions {
+        flex: 1 0 100%;
+        justify-content: flex-start;
+        margin-left: 0;
+    }
+
+    .wm-preview-status {
+        white-space: normal;
+    }
+}
+
+/* 移动端 */
+@media (max-width: 782px) {
+    .wm-range {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .wm-current-image {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

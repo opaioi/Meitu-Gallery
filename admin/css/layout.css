@@ -1,0 +1,401 @@
+/* ================================================================
+ * 后台公共样式入口 layout.css
+ *
+ * 注：原名为 admin.css，为避免被浏览器广告拦截器误伤路径片段（ad 子串）
+ * 而改名为 layout.css。旧文件已删除。
+ *
+ * CSS 规范：@import 必须全部放在文件最顶部，且之间不能有其他规则！
+ * 否则浏览器会静默忽略后面的 @import。
+ *
+ * 只保留：基础重置 + 通用组件（按钮、表格、表单、消息）
+ * 组件级样式通过 @import 引入，页面专属样式在各页面单独 link
+ * ================================================================ */
+
+/* ========== 全部 @import 必须写在这里，最顶部 ========== */
+@import "../../iconfont/iconfont.css";   /* 图标库（从 admin/css/ 回 2 层到项目根） */
+@import "sidebar.css";                        /* 侧边栏组件 */
+@import "topbar.css";                         /* 顶部栏组件 */
+@import "modal.css";                          /* 全局弹窗组件（showConfirm/showAlert） */
+
+/* ========== iconfont 全局样式（@import 之后才可以写规则） ========== */
+.iconfont { font-size: inherit; vertical-align: middle; }
+.iconfont + .iconfont { margin-left: 2px; }
+
+/* ========== 基础重置 ========== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+/* html/body 100% —— 层级稳定，不受 100vh 视口变化影响 */
+html { height: 100%; overflow-y: scroll; scrollbar-width: auto; scrollbar-color: #c3c4c7 #f0f1f5; }
+body {
+    height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #f0f1f5;
+    color: #1f1f3f;
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+/* 强制经典滚动条 —— 宽度 17px 永远不变，禁止 Chrome overlay 细滚动条自动切换 */
+::-webkit-scrollbar { width: 17px; height: 17px; }
+::-webkit-scrollbar-track { background: #f0f1f5; }
+::-webkit-scrollbar-thumb {
+    background: #c3c4c7;
+    border: 3px solid #f0f1f5;
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover { background: #8c8f94; }
+a { color: #2c44b8; text-decoration: none; }
+a:hover { color: #3858e9; }
+
+/* ========== 登录页 ========== */
+body.admin-login-body {
+    background: linear-gradient(135deg, #2c44b8, #3858e9) fixed;
+    min-height: 100vh;
+    overflow: hidden;  /* 禁止滚动条 */
+}
+.admin-login-wrap {
+    height: 100vh;     /* 用 height，不是 min-height，避免叠加导致滚动 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.admin-login-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 40px 36px;
+    width: 380px;
+    box-shadow: 0 20px 60px #0000004d;
+}
+.admin-login-box h2 {
+    text-align: center;
+    color: #2c44b8;
+    margin-bottom: 28px;
+    font-size: 22px;
+}
+.admin-login-box label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #333;
+}
+.admin-login-box input[type="text"],
+.admin-login-box input[type="password"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d0d0d5;
+    border-radius: 6px;
+    font-size: 14px;
+    margin-bottom: 18px;
+    transition: border-color 0.2s;
+}
+.admin-login-box input:focus {
+    outline: none;
+    border-color: #3858e9;
+    box-shadow: 0 0 0 3px #3858e926;
+}
+.admin-login-box button {
+    width: 100%;
+    padding: 11px;
+    background: linear-gradient(135deg, #2c44b8, #3858e9);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+.admin-login-box button:hover { opacity: 0.9; }
+.login-error {
+    background: #fcf0f1;
+    color: #d63638;
+    padding: 10px 12px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+    font-size: 13px;
+}
+
+/* ========== 主布局 —— flex 撑满视口，避免 100vh 在 DevTools 切换时抖动 ========== */
+.admin-layout {
+    display: flex;
+    height: 100%;        /* 撑满 body */
+    min-height: 100%;    /* 内容超过视口时不收缩 */
+    margin-top: 0;
+}
+.admin-main {
+    flex: 1;
+    margin-left: 224px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;        /* flex 子项防溢出 */
+}
+.admin-content {
+    padding: 80px 28px 24px 28px;
+    flex: 1;
+    min-width: 0;
+}
+
+/* 页面运行时间（后台） */
+.admin-exec-time {
+    font-size: 11px;
+    color: #9aa0a6;
+    text-align: right;
+    padding: 0 0 16px;
+    margin-top: -12px;
+    letter-spacing: 0.5px;
+}
+
+/* ========== 通用表格 ========== */
+.table-wrap {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 1px 4px #0000000a;
+    overflow: hidden;
+    border: 1px solid #f0f0f5;
+}
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.admin-table th,
+.admin-table td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid #f5f5fa;
+    vertical-align: middle;
+    line-height: 1.5;
+}
+.admin-table th {
+    background: #fafafd;
+    font-weight: 600;
+    color: #555;
+    font-size: 13px;
+    letter-spacing: 0.3px;
+}
+.admin-table tr:last-child td { border-bottom: none; }
+.admin-table tbody tr:hover td { background: #faf8ff; }
+.admin-table img {
+    max-width: 80px;
+    max-height: 60px;
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+/* ========== 按钮（兼容层 —— 新代码请用 section.css 的 .button 系列） ========== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 18px;
+    border-radius: 4px;
+    border: 1px solid #3858e9;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+    background: #3858e9;
+    color: #fff;
+    line-height: 1;
+    box-shadow: 0 1px 2px #3858e926;
+    font-family: inherit;
+}
+.btn:hover {
+    background: #2c44b8;
+    border-color: #2c44b8;
+    color: #fff;
+    box-shadow: 0 2px 6px #3858e940;
+}
+.btn-secondary {
+    background: #f6f7f7;
+    color: #2c3338;
+    border-color: #c3c4c7;
+    box-shadow: none;
+}
+.btn-secondary:hover {
+    background: #f0f0f1;
+    color: #1d2327;
+    border-color: #8c8f94;
+    box-shadow: none;
+}
+.btn-danger {
+    background: #d63638;
+    color: #fff;
+    border-color: #d63638;
+    box-shadow: none;
+}
+.btn-danger:hover {
+    background: #b32d2e;
+    border-color: #b32d2e;
+    color: #fff;
+    box-shadow: none;
+}
+.btn-sm { padding: 0 14px; height: 33px; font-size: 13px; font-weight: 500; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+.btn .iconfont { font-size: 13px; }
+/* disabled 规则放在最后 —— CSS 级联顺序 + :disabled 特异性天然高于 :hover，不需要 !important */
+.btn:disabled, .btn[disabled] {
+    opacity: 0.55;
+    cursor: not-allowed;
+    background: #f0f0f1;
+    border-color: #c3c4c7;
+    color: #a7aaad;
+    box-shadow: none;
+    transform: none;
+}
+
+/* 行内删除按钮（posts.php / ad.php 通用） */
+.row-del-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 14px;
+    height: 33px;
+    line-height: 33px;
+    border-radius: 6px;
+    border: 1px solid #fcc5c0;
+    background: #fcf0f1;
+    color: #d63638;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: inherit;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.row-del-btn:hover {
+    background: #f8d1d3;
+    border-color: #d63638;
+    color: #b32d2e;
+}
+
+/* ========== 工具栏 ========== */
+.page-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+.page-toolbar .left { display: flex; gap: 10px; align-items: center; }
+
+/* ========== 表单 ========== */
+.admin-form {
+    background: #fff;
+    border-radius: 12px;
+    padding: 28px;
+    box-shadow: 0 1px 4px #0000000a;
+    border: 1px solid #f0f0f5;
+}
+/* 如需限制表单宽度（如设置页、用户页），加 .admin-form-narrow 类 */
+.admin-form-narrow { max-width: 720px; }
+/* 第二个表单块与上面拉开距离 */
+.admin-form-separate { margin-top: 28px; }
+/* 表单标题 */
+.admin-form-title {
+    margin: 0 0 18px 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1f1f3f;
+    line-height: 1;
+}
+.form-row {
+    margin-bottom: 18px;
+}
+.form-row label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #1f1f3f;
+    font-size: 13.5px;
+}
+.form-row input[type="text"],
+.form-row input[type="password"],
+.form-row input[type="number"],
+.form-row textarea,
+.form-row select {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid #8c8f94;
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    background: #fff;
+    color: #1f1f3f;
+}
+.form-row textarea { min-height: 100px; resize: vertical; }
+.form-row input:focus,
+.form-row textarea:focus,
+.form-row select:focus {
+    outline: none;
+    border-color: #3858e9;
+    box-shadow: 0 0 0 1px #3858e9;
+}
+.form-row .desc {
+    color: #999;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+/* ========== Flash 消息 ========== */
+.flash {
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+    font-size: 13px;
+}
+.flash-success { background: #e8f5e9; color: #2e7d32; }
+.flash-error { background: #fcf0f1; color: #d63638; }
+
+/* ========== 响应式 ========== */
+@media (max-width: 768px) {
+    .admin-main { margin-left: 0; }
+    .admin-content { padding: 72px 16px 16px 16px; }  /* mobile topbar 50px + 22px gap */
+}
+
+/* ========== WordPress 风格 .button（新页面用这个） ========== */
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 14px;
+    line-height: 1;
+    height: 36px;
+    margin: 0;
+    padding: 0 18px;
+    cursor: pointer;
+    border-width: 1px;
+    border-style: solid;
+    border-radius: 4px;
+    white-space: nowrap;
+    box-sizing: border-box;
+    vertical-align: middle;
+    font-weight: 500;
+    font-family: inherit;
+    transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+.button-primary {
+    background: #3858e9;
+    border-color: #3858e9;
+    color: #fff;
+    box-shadow: 0 1px 2px #3858e926;
+}
+.button-primary:hover {
+    background: #2c44b8;
+    border-color: #2c44b8;
+    color: #fff;
+    box-shadow: 0 2px 6px #3858e940;
+}
+.button-secondary {
+    background: #f6f7f7;
+    border-color: #c3c4c7;
+    color: #2c3338;
+}
+.button-secondary:hover {
+    background: #f0f0f1;
+    border-color: #8c8f94;
+    color: #1d2327;
+}
+
+/* 功能扩展子页的返回链接 */
+.ext-back-link {
+    margin: 0 0 16px;
+}

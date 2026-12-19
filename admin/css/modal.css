@@ -1,0 +1,72 @@
+/* ============================================================
+   admin/modal.css — 全局确认/提示弹窗（取代 confirm/alert）
+   被 inc/modal.php 引入，全站后台页面共用
+   ============================================================ */
+
+.site-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999;
+    opacity: 0;
+    animation: modalFade 0.18s ease forwards;
+}
+@keyframes modalFade { to { opacity: 1; } }
+
+.site-modal {
+    background: #fff;
+    border-radius: 6px;
+    width: 380px;
+    max-width: 90vw;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    animation: modalSlide 0.2s ease forwards;
+    transform: translateY(20px) scale(0.97);
+}
+@keyframes modalSlide { to { transform: translateY(0) scale(1); } }
+
+.site-modal-header { padding: 18px 20px 0; }
+.site-modal-header .emoji { font-size: 22px; margin-bottom: 6px; }
+.site-modal-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1d2327;
+    margin: 0;
+    line-height: 1.4;
+}
+
+.site-modal-body {
+    padding: 14px 20px;
+    font-size: 13px;
+    color: #3c434a;
+    line-height: 1.6;
+}
+.site-modal-body .danger-text { color: #b32d2e; font-weight: 500; }
+.site-modal-body .count { font-size: 15px; font-weight: 700; color: #3858e9; }
+
+.site-modal-footer {
+    padding: 14px 20px;
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    border-top: 1px solid #f0f0f1;
+}
+
+.site-modal-footer button {
+    border: none;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 13px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: opacity 0.15s, background 0.15s;
+    font-family: inherit;
+}
+.site-modal-footer button:hover { opacity: 0.85; }
+
+.site-modal-btn-cancel { background: #f6f7f7; color: #2c3338; }
+.site-modal-btn-confirm.danger  { background: #d63638; color: #fff; }
+.site-modal-btn-confirm.primary { background: #3858e9; color: #fff; }
+.site-modal-btn-confirm.success { background: #2e7d32; color: #fff; }

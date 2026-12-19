@@ -1,0 +1,24 @@
+# ========================================
+# 美图库 robots.txt
+# 说明：允许搜索引擎爬前台页面，禁止爬后台、API、源码目录
+# （实际运行时 robots.php 会动态生成，本文件是兼容回退）
+# ========================================
+
+User-agent: *
+
+# ==== 允许爬的 ====
+Allow: /
+Allow: /list.php
+Allow: /detail.php
+
+# ==== 禁止爬的 ====
+Disallow: /admin/          # 后台
+Disallow: /api/            # API 端点（只给前端 JS fetch 用）
+Disallow: /func/           # 公共函数源码
+Disallow: /inc/            # 公共组件源码
+Disallow: /css/            # 样式
+Disallow: /js/             # 脚本
+Disallow: /jq/             # 旧 jQuery（已废弃）
+Disallow: /image/          # 站点图片（不是内容图）
+Disallow: /data/           # SQLite 数据库！
+Disallow: /uploads/tmp/    # 未发布的草稿图

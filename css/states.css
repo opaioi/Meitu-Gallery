@@ -1,0 +1,23 @@
+/* 加载/错误状态（替代 JS 模板内联样式） */
+.grid-status {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 0;
+    color: #999;
+}
+.grid-status-error { color: #c00; }
+
+.detail-empty { padding: 40px 0; }
+
+.notfound-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+    color: #bbb;
+}
+.notfound-link {
+    color: #6a1b9a;
+    text-decoration: none;
+}
+
+/* [hidden] 必须始终隐藏，避免组件 display 样式覆盖 UA 默认值 */
+[hidden] { display: none !important; }
