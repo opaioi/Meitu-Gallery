@@ -8,7 +8,6 @@
 
 ## 主题预览
 
-> 效果预览
 ![预览图片](image/screenshot/image1.png?raw=true)
 ![预览图片](image/screenshot/image2.png?raw=true)
 
