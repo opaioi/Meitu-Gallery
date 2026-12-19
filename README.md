@@ -116,8 +116,8 @@ php tests/pagination.php
 | **OPcache** | 强烈建议开启（`opcache.enable=1`）。只加速 PHP 字节码，不缓存内容。 |
 | **SQLite 优化** | 数据库 > 几千张图时建议缩略图 + CDN；当前索引已覆盖主要查询。 |
 
-**开启**： phpStudy → PHP 扩展 → 勾选 "Zend OPcache" → 重启 PHP 服务。
-**宝塔面板**： PHP 设置 → 扩展安装 → OPcache → 立即重启。
+- **开启**：phpStudy → PHP 扩展 → 勾选 "Zend OPcache" → 重启 PHP 服务。
+- **宝塔**：PHP 设置 → 扩展安装 → OPcache → 立即重启。
 ---
 
 ## 重装
